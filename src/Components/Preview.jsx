@@ -33,10 +33,10 @@ function Preview({ resumeData, finish, resumeId, setResumeData }) {
     // api call
 
     try {
-      const result=await addDownloadHistoryAPI({...resumeData,imgUrl,timeStamp})
+      const result = await addDownloadHistoryAPI({ ...resumeData, imgUrl, timeStamp })
       console.log(result);
       setDownloadStatus(true)
-      
+
 
     } catch (err) {
       console.log(err);
@@ -74,10 +74,33 @@ function Preview({ resumeData, finish, resumeId, setResumeData }) {
             <Divider className='bg-dark' />
             <h4 className='mt-3'>Technical SKills</h4>
             {/* duplicate according to user skill */}
-            {
-              resumeData?.skills?.map((item, index) => (
-                <span><Button variant='text' className='text-light bg-primary m-1' key={index}>{item}</Button></span>))
-            }
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                gap: "10px",
+                marginTop: "15px"
+              }}
+            >
+              {
+                resumeData?.skills?.map((item, index) => (
+                  <div
+                    key={index}
+                    style={{
+                      padding: "8px 14px",
+                      border: "1px solid #D1D5DB",
+                      borderRadius: "6px",
+                      fontSize: "14px",
+                      background: "#F8FAFC",
+                      color: "#334155",
+                      fontWeight: "500"
+                    }}
+                  >
+                    {item}
+                  </div>
+                ))
+              }
+            </div>
             <Divider className='bg-dark my-3' />
             <h4>Education</h4>
             <p className='fs-6 lh-1'>Bachelor's Degree in <b>{resumeData.degree}</b></p>

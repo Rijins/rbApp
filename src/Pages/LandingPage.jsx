@@ -15,7 +15,7 @@ function LandingPage() {
                     <div className="col-12 col-md-4 box py-5 border rounded mt-5 text-center">
                         <h3>Designed to get you hired.</h3>
                         <h4>Your skills, your story, your next job - all in one.</h4>
-                        <Link to={'/resume-genarator'}>
+                        <Link to={'/resume-generator'}>
                             <Button sx={{ backgroundColor: 'rgb(53,4,99)' }}>Resume</Button>
                         </Link>
                     </div>
